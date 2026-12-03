@@ -72,6 +72,10 @@ final class Features
         return new Feature('export-import-raw');
     }
 
+    /**
+     * @deprecated SurrealDB 4.0 removed SurrealML, so this feature is available only against a
+     * server on SurrealDB 3.x or earlier. It will be removed in the next major version.
+     */
     public static function surrealMl(): Feature
     {
         return new Feature('surreal-ml');

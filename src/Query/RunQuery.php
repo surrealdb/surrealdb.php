@@ -6,12 +6,12 @@ use SurrealDB\SDK\Contracts\QueryExecutor;
 use SurrealDB\SDK\Exceptions\ExpressionException;
 
 /**
- * Fluent builder for invoking a SurrealQL / SurrealML function, e.g.
- * `fn::greet('Tobie')` or `ml::recommend<1.0.0>(...)`. Arguments are bound as
+ * Fluent builder for invoking a SurrealQL function, e.g. `fn::greet('Tobie')`
+ * or `silo::acme::geo<1.0.0>(...)`. Arguments are bound as
  * parameters; the function name and version are validated and emitted inline.
  *
  * A name is two or more segments joined by `::` (`fn::greet`, `string::len`,
- * `ml::model`), or one of the built-ins without a namespace: `count`, `not`,
+ * `silo::acme::geo`), or one of the built-ins without a namespace: `count`, `not`,
  * `rand` and `sleep`. Any other word would be read as whatever it names, so
  * `DELETE` would send `DELETE($arg)`, a statement that deletes `$arg`. A
  * version is `major.minor.patch`. Anything else is refused before it is sent.

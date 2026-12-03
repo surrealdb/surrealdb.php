@@ -29,10 +29,10 @@ final class RunQueryTest extends TestCase
 
     public function testVersionIsEmittedBetweenNameAndArguments(): void
     {
-        $query = new RunQuery(null, 'ml::recommend', '1.0.0', [1])->compile();
+        $query = new RunQuery(null, 'silo::acme::geo', '1.0.0', [1])->compile();
         [$arg] = array_keys($query->bindings);
 
-        $this->assertSame("ml::recommend<1.0.0>(\${$arg})", $query->query);
+        $this->assertSame("silo::acme::geo<1.0.0>(\${$arg})", $query->query);
     }
 
     public function testInvalidNameIsRejected(): void
@@ -49,7 +49,7 @@ final class RunQueryTest extends TestCase
     {
         foreach ([
             'count', 'not', 'rand', 'sleep', 'string::len', 'string::is::email', 'fn::greet', 'fn::a::b',
-            'mod::x::y', 'ml::model', 'math::max', 'rand::uuid', 'fn::_private', 'fn::v2',
+            'mod::x::y', 'silo::acme::geo', 'math::max', 'rand::uuid', 'fn::_private', 'fn::v2',
         ] as $name) {
             yield $name => [$name];
         }
@@ -104,6 +104,6 @@ final class RunQueryTest extends TestCase
         $this->expectException(ExpressionException::class);
         $this->expectExceptionMessage('Invalid function version');
 
-        new RunQuery(null, 'ml::model', $version, [1])->compile();
+        new RunQuery(null, 'silo::acme::geo', $version, [1])->compile();
     }
 }

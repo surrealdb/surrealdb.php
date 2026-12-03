@@ -237,7 +237,7 @@ abstract class SurrealQueryable implements StreamingQueryExecutor
     }
 
     /**
-     * Invoke a SurrealQL/SurrealML function (`fn::*`, `ml::*`, built-ins).
+     * Invoke a SurrealQL function (`fn::*`, `silo::*`, built-ins).
      * The name has segments joined by `::`, except the built-ins `count`,
      * `not`, `rand` and `sleep`, and a version is `major.minor.patch`; see
      * {@see RunQuery}.
